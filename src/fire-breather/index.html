@@ -234,6 +234,52 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .req {
+      margin-left: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ember-bright);
+      opacity: 0.85;
+    }
+
+    .field textarea {
+      width: 100%;
+      min-height: 64px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 165, 102, 0.24);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      font-family: inherit;
+      line-height: 1.45;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field textarea::placeholder {
+      color: rgba(185, 164, 143, 0.5);
+    }
+
+    .field textarea:focus {
+      border-color: var(--ember-bright);
+      box-shadow: 0 0 0 3px rgba(232, 83, 25, 0.22);
+    }
+
+    .char-count {
+      margin-top: 5px;
+      text-align: right;
+      font-size: 0.74rem;
+      color: rgba(185, 164, 143, 0.6);
+      letter-spacing: 0.04em;
+    }
+
     .field select {
       width: 100%;
       padding: 12px 14px;
@@ -487,11 +533,16 @@
                 <option value="Fire Breather (Extreme)">Fire Breather &mdash; extreme</option>
               </select>
             </div>
+            <div class="field full">
+              <label for="taunt">Best line to taunt a dragon with <span class="req">required</span></label>
+              <textarea id="taunt" name="taunt" rows="2" maxlength="120" required placeholder="Oi, scale-face! Your fire tastes like warm milk."></textarea>
+              <div class="char-count"><span id="taunt-count">0</span>/120</div>
+            </div>
           </div>
 
           <button id="submit-btn" class="submit-btn" type="submit">Notify me</button>
 
-          <p class="form-note">Just a demo list for a fictional brand. One email, no other fields, unsubscribe by replying.</p>
+          <p class="form-note">Demo list for a fictional brand. Email, heat level, and your dragon taunt &mdash; nothing else.</p>
           <div id="form-error" class="form-error" role="alert"></div>
         </form>
 
@@ -563,12 +614,16 @@
 
         const email = document.getElementById("email").value.trim();
         const heat = document.getElementById("heat").value;
+        const tauntEl = document.getElementById("taunt");
+        const taunt = tauntEl.value.trim();
 
-        if (!email || !heat) {
-          errorBox.textContent = "Add an email and pick a heat level.";
+        if (!email || !heat || !taunt) {
+          errorBox.textContent = "Email, heat level, and a dragon taunt are all required.";
           errorBox.classList.add("visible");
+          if (!taunt) tauntEl.focus();
           return;
         }
+
         if (ENDPOINT.indexOf("REPLACE_WITH_FORM_ID") !== -1) {
           errorBox.textContent = "Form endpoint not configured yet.";
           errorBox.classList.add("visible");
@@ -582,7 +637,7 @@
           const response = await fetch(ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({ email: email, heat: heat, _subject: "Fire Breather demo signup" })
+            body: JSON.stringify({ email: email, heat: heat, taunt: taunt, _subject: "Fire Breather demo signup" })
           });
           if (!response.ok) throw new Error("HTTP " + response.status);
           form.style.display = "none";
@@ -593,6 +648,12 @@
           btn.disabled = false;
           btn.textContent = "Notify me";
         }
+      });
+
+      const tauntInput = document.getElementById("taunt");
+      const tauntCount = document.getElementById("taunt-count");
+      tauntInput.addEventListener("input", function () {
+        tauntCount.textContent = String(tauntInput.value.length);
       });
 
     })();
