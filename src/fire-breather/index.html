@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fire Breather Hot Sauce — Too Hot for Dragons</title>
+  <meta name="description" content="Too hot for dragons. A short comedy ad for Fire Breather hot sauce, a fictional small-batch brand." />
+  <meta property="og:title" content="Fire Breather Hot Sauce — Too Hot for Dragons" />
+  <meta property="og:description" content="Watch the Fire Breather short film: a knight out-roars a dragon with small-batch medieval heat." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/hero-jar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0806;
+      --surface: #17100c;
+      --surface-2: #211611;
+      --border: rgba(255, 148, 77, 0.22);
+      --text: #f5eadb;
+      --muted: #b9a48f;
+      --ember: #e85319;
+      --ember-bright: #ff7a29;
+      --ember-glow: rgba(232, 83, 25, 0.35);
+      --success: #22c55e;
+      --error: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 83, 25, 0.22), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(168, 38, 12, 0.16), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ember-bright);
+      background: rgba(232, 83, 25, 0.12);
+      border: 1px solid rgba(255, 122, 41, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: "Cinzel", Georgia, "Times New Roman", serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      text-shadow: 0 6px 28px rgba(232, 83, 25, 0.28);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Video Card */
+    .video-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #060403;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(232, 83, 25, 0.14);
+      margin-bottom: 32px;
+    }
+
+    .video-shell video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #060403;
+    }
+
+    .video-missing {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 24px;
+      background:
+        linear-gradient(to top, rgba(12, 8, 6, 0.92) 0%, rgba(12, 8, 6, 0.35) 55%, rgba(12, 8, 6, 0.25) 100%),
+        url("./assets/lineup.jpg") center / cover no-repeat;
+      text-align: center;
+    }
+
+    .video-missing.visible {
+      display: flex;
+    }
+
+    .video-missing p {
+      font-size: 0.92rem;
+      color: var(--text);
+      background: rgba(12, 8, 6, 0.78);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .video-missing code {
+      color: var(--ember-bright);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Form Section */
+    .claim-card {
+      background: linear-gradient(180deg, var(--surface) 0%, #120c09 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 38px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      margin-bottom: 36px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .claim-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    .jar-thumb {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #090605;
+      aspect-ratio: 4 / 3;
+    }
+
+    .jar-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .claim-content h2 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .claim-content > p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 165, 102, 0.24);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input::placeholder {
+      color: rgba(185, 164, 143, 0.5);
+    }
+
+    .field input:focus {
+      border-color: var(--ember-bright);
+      box-shadow: 0 0 0 3px rgba(232, 83, 25, 0.22);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--ember) 0%, #c8330d 100%);
+      color: #fffaf3;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--ember-glow);
+      transition: transform 0.12s ease, filter 0.18s ease, opacity 0.18s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .form-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: rgba(185, 164, 143, 0.72);
+    }
+
+    .form-error {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 0.9rem;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    /* Success State */
+    .success-box {
+      display: none;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .success-box.visible {
+      display: block;
+    }
+
+    .success-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #86efac;
+      margin-bottom: 6px;
+    }
+
+    .success-copy {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .success-meta {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .success-meta strong {
+      color: var(--text);
+    }
+
+    /* Lineup Section */
+    .lineup-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .lineup-header {
+      padding: 20px 24px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lineup-header h3 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .lineup-header span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .lineup-image {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .heat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .heat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .heat-item {
+      padding: 14px 16px;
+      border-right: 1px solid rgba(255, 148, 77, 0.12);
+    }
+
+    .heat-item:last-child {
+      border-right: none;
+    }
+
+    .heat-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .heat-level {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .heat-item.extreme .heat-level {
+      color: var(--ember-bright);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      font-size: 0.82rem;
+      color: rgba(185, 164, 143, 0.55);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="badge">Small-Batch Medieval Heat</div>
+      <h1>Fire Breather Hot Sauce</h1>
+      <p class="subtitle">Too hot for dragons. A short comedy ad: one knight, one dragon, one jar of hot sauce.</p>
+    </header>
+
+    <section id="film" class="video-shell" aria-label="Fire Breather commercial">
+      <video id="ad-video" controls playsinline preload="metadata" poster="./assets/lineup.jpg">
+        <source id="ad-source" src="./ad.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
+      <div id="video-missing" class="video-missing" aria-live="polite">
+        <p>The film could not be loaded. Try refreshing the page.</p>
+      </div>
+    </section>
+
+    <section class="claim-card" aria-labelledby="claim-heading">
+      <div class="jar-thumb">
+        <img src="./assets/hero-jar.jpg" alt="Fire Breather Hot Sauce wax-sealed glass jar" />
+      </div>
+
+      <div class="claim-content">
+        <h2 id="claim-heading">Fire Breather Original</h2>
+        <p>Wax-sealed, small-batch, dragon-grade. The jar that made a knight out-roar a dragon.</p>
+        <p>This page is a showcase for the short film &mdash; nothing to sign up for, nothing to enter.</p>
+        <a class="submit-btn" href="#film" style="display:inline-block;text-align:center;text-decoration:none;">Watch the film</a>
+        <p class="form-note">Fictional brand, made for a video ad concept.</p>
+      </div>
+    </section>
+
+    <section class="lineup-section" aria-label="Full hot sauce collection">
+      <div class="lineup-header">
+        <h3>The Full Selection</h3>
+        <span>Four levels of forge-tested heat</span>
+      </div>
+      <img
+        class="lineup-image"
+        src="./assets/lineup.jpg"
+        alt="Four wax-sealed hot sauce jars: Squire's Tingle, Knight Sweats, Village Burner, and Fire Breather"
+      />
+      <div class="heat-grid">
+        <div class="heat-item">
+          <div class="heat-name">Squire's Tingle</div>
+          <div class="heat-level">Mild</div>
+        </div>
+        <div class="heat-item">
+          <div class="heat-name">Knight Sweats</div>
+          <div class="heat-level">Medium</div>
+        </div>
+        <div class="heat-item">
+          <div class="heat-name">Village Burner</div>
+          <div class="heat-level">Hot</div>
+        </div>
+        <div class="heat-item extreme">
+          <div class="heat-name">Fire Breather</div>
+          <div class="heat-level">Extreme Heat</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Fire Breather Provisions &bull; Small-Batch Dragon-Grade Hot Sauce
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const video = document.getElementById("ad-video");
+      const source = document.getElementById("ad-source");
+      const missingBanner = document.getElementById("video-missing");
+
+      source.addEventListener("error", function () {
+        video.style.display = "none";
+        missingBanner.classList.add("visible");
+      });
+
+    })();
+  </script>
+</body>
+</html>

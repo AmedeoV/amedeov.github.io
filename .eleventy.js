@@ -11,6 +11,10 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("CNAME");
   eleventyConfig.addPassthroughCopy("app-ads.txt");
 
+  // Fire Breather ad microsite: ship media untouched
+  eleventyConfig.addPassthroughCopy("src/fire-breather/**/*.mp4");
+  eleventyConfig.addPassthroughCopy("src/fire-breather/**/*.jpg");
+
   // Set custom directories
   return {
     dir: {
