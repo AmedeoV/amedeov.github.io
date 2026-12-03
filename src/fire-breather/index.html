@@ -234,6 +234,25 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 165, 102, 0.24);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      font-family: inherit;
+      outline: none;
+      appearance: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field select:focus {
+      border-color: var(--ember-bright);
+      box-shadow: 0 0 0 3px rgba(232, 83, 25, 0.22);
+    }
+
     .field input::placeholder {
       color: rgba(185, 164, 143, 0.5);
     }
@@ -449,11 +468,37 @@
       </div>
 
       <div class="claim-content">
-        <h2 id="claim-heading">Fire Breather Original</h2>
-        <p>Wax-sealed, small-batch, dragon-grade. The jar that made a knight out-roar a dragon.</p>
-        <p>This page is a showcase for the short film &mdash; nothing to sign up for, nothing to enter.</p>
-        <a class="submit-btn" href="#film" style="display:inline-block;text-align:center;text-decoration:none;">Watch the film</a>
-        <p class="form-note">Fictional brand, made for a video ad concept.</p>
+        <h2 id="claim-heading">Want one if it ever exists?</h2>
+        <p>Fire Breather is a made-up sauce from a made-up ad. Leave an email and we&rsquo;ll tell you if that ever changes.</p>
+
+        <form id="signup-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="heat">Heat level you&rsquo;d dare</label>
+              <select id="heat" name="heat" required>
+                <option value="" disabled selected>Pick your poison</option>
+                <option value="Squire's Tingle (Mild)">Squire&rsquo;s Tingle &mdash; mild</option>
+                <option value="Knight Sweats (Medium)">Knight Sweats &mdash; medium</option>
+                <option value="Village Burner (Hot)">Village Burner &mdash; hot</option>
+                <option value="Fire Breather (Extreme)">Fire Breather &mdash; extreme</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="submit-btn" class="submit-btn" type="submit">Notify me</button>
+
+          <p class="form-note">Just a demo list for a fictional brand. One email, no other fields, unsubscribe by replying.</p>
+          <div id="form-error" class="form-error" role="alert"></div>
+        </form>
+
+        <div id="success-box" class="success-box" role="status" aria-live="polite">
+          <div class="success-title">You&rsquo;re on the list</div>
+          <p class="success-copy">We&rsquo;ll email you if Fire Breather ever becomes a real jar. Keep a glass of milk nearby anyway.</p>
+        </div>
       </div>
     </section>
 
@@ -501,6 +546,53 @@
       source.addEventListener("error", function () {
         video.style.display = "none";
         missingBanner.classList.add("visible");
+      });
+
+      // Paste your Formspree endpoint here: https://formspree.io/f/xxxxxxxx
+      const ENDPOINT = "https://formspree.io/f/mkjbwgwn";
+
+      const form = document.getElementById("signup-form");
+      const btn = document.getElementById("submit-btn");
+      const errorBox = document.getElementById("form-error");
+      const successBox = document.getElementById("success-box");
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        errorBox.classList.remove("visible");
+        errorBox.textContent = "";
+
+        const email = document.getElementById("email").value.trim();
+        const heat = document.getElementById("heat").value;
+
+        if (!email || !heat) {
+          errorBox.textContent = "Add an email and pick a heat level.";
+          errorBox.classList.add("visible");
+          return;
+        }
+        if (ENDPOINT.indexOf("REPLACE_WITH_FORM_ID") !== -1) {
+          errorBox.textContent = "Form endpoint not configured yet.";
+          errorBox.classList.add("visible");
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Sending...";
+
+        try {
+          const response = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ email: email, heat: heat, _subject: "Fire Breather demo signup" })
+          });
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          form.style.display = "none";
+          successBox.classList.add("visible");
+        } catch (err) {
+          errorBox.textContent = "Could not send that right now. Please try again.";
+          errorBox.classList.add("visible");
+          btn.disabled = false;
+          btn.textContent = "Notify me";
+        }
       });
 
     })();
